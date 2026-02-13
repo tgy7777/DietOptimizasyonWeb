@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diyet Optimizasyon İstemcisi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <video class="arkaplan" autoplay muted loop playsinline>
+    <source src="video/video2.mp4" type="video/mp4">
+    </video>
+
+
+    <div class="container">
+        <h1> Kullanıcı Temel Bilgileri</h1>
+        <form id="dietForm">
+            <fieldset>
+                <legend> Kullanıcı ve Biyometrik Bilgiler</legend>
+
+                <label for="userId">Ad Soyad</label>
+                <input type="text" id="userId" required placeholder="Ad Soyadınızı giriniz">
+
+                <label for="cinsiyet">Cinsiyet:</label>
+                <select id="cinsiyet" required>
+                    <option value="" disabled selected>Seçiniz</option>
+                    <option value="Kadin">Kadın</option>
+                    <option value="Erkek">Erkek</option>
+                </select>
+                <label for="yas">Yaş:</label>
+                <input type="number" id="yas" required min="15" max="100" placeholder="Yaşınızı giriniz">
+
+                <label for="kilo">Kilo (kg):</label>
+                <input type="number" id="kilo" required min="30" max="300" placeholder="Kilonuzu giriniz">
+
+                <label for="boy">Boy (cm):</label>
+                <input type="number" id="boy" required min="100" max="220" placeholder="Boyunuzu giriniz">
+            </fieldset>
+
+            <button type="submit" id="submitBtn">Modelle ve Sonucu Gönder</button>
+        </form>
+
+        <hr>
+
+        <h2>Status Mesajı</h2>
+        <p id="statusMessage" class="message">Formu doldurup Modelle butonuna basınız...</p>
+        
+    </div>
+
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-button" id="closeModalButton">&times;</span>
+            <iframe id="resultFrame"></iframe>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body> 
+</html>
